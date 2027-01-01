@@ -1686,6 +1686,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other'**
   String get deleteReasonOther;
+
+  /// No description provided for @updateDownloadedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Ready'**
+  String get updateDownloadedTitle;
+
+  /// No description provided for @updateDownloadedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version of the app has been downloaded. Restart now to complete the installation.'**
+  String get updateDownloadedDescription;
+
+  /// No description provided for @restartNowBtnLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart Now'**
+  String get restartNowBtnLabel;
 }
 
 class _AppLocalizationsDelegate

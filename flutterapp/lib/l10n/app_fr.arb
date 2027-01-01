@@ -276,5 +276,8 @@
   "deleteReasonTechnicalIssues": "Problèmes techniques / bugs",
   "deleteReasonPrivacyConcerns": "Préoccupations concernant la confidentialité ou la sécurité",
   "deleteReasonTooDifficult": "Trop difficile à utiliser",
-  "deleteReasonOther": "Autre"
+  "deleteReasonOther": "Autre",
+  "updateDownloadedTitle": "Mise à jour prête",
+  "updateDownloadedDescription": "Une nouvelle version de l'application a été téléchargée. Redémarrez maintenant pour terminer l'installation.",
+  "restartNowBtnLabel": "Redémarrer"
 }

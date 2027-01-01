@@ -276,5 +276,8 @@
   "deleteReasonTechnicalIssues": "مشاكل تقنية / أخطاء",
   "deleteReasonPrivacyConcerns": "مخاوف تتعلق بالخصوصية أو الأمان",
   "deleteReasonTooDifficult": "صعب الاستخدام للغاية",
-  "deleteReasonOther": "أخرى"
+  "deleteReasonOther": "أخرى",
+  "updateDownloadedTitle": "التحديث جاهز",
+  "updateDownloadedDescription": "تم تنزيل إصدار جديد من التطبيق. أعد التشغيل الآن لإكمال التثبيت.",
+  "restartNowBtnLabel": "إعادة التشغيل الآن"
 }

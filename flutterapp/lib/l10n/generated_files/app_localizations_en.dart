@@ -871,4 +871,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteReasonOther => 'Other';
+
+  @override
+  String get updateDownloadedTitle => 'Update Ready';
+
+  @override
+  String get updateDownloadedDescription =>
+      'A new version of the app has been downloaded. Restart now to complete the installation.';
+
+  @override
+  String get restartNowBtnLabel => 'Restart Now';
 }

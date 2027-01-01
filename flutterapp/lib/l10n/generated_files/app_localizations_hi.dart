@@ -874,4 +874,14 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get deleteReasonOther => 'अन्य';
+
+  @override
+  String get updateDownloadedTitle => 'अपडेट तैयार है';
+
+  @override
+  String get updateDownloadedDescription =>
+      'ऐप का एक नया संस्करण डाउनलोड हो गया है। इंस्टॉलेशन पूरा करने के लिए अभी रीस्टार्ट करें।';
+
+  @override
+  String get restartNowBtnLabel => 'अभी रीस्टार्ट करें';
 }

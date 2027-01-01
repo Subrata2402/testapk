@@ -276,5 +276,8 @@
   "deleteReasonTechnicalIssues": "Technische Probleme / Fehler",
   "deleteReasonPrivacyConcerns": "Datenschutz- oder Sicherheitsbedenken",
   "deleteReasonTooDifficult": "Zu schwer zu bedienen",
-  "deleteReasonOther": "Sonstiges"
+  "deleteReasonOther": "Sonstiges",
+  "updateDownloadedTitle": "Update bereit",
+  "updateDownloadedDescription": "Eine neue Version der App wurde heruntergeladen. Starten Sie die App jetzt neu, um die Installation abzuschließen.",
+  "restartNowBtnLabel": "Jetzt neu starten"
 }

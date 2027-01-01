@@ -878,4 +878,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get deleteReasonOther => 'Outro';
+
+  @override
+  String get updateDownloadedTitle => 'Atualização pronta';
+
+  @override
+  String get updateDownloadedDescription =>
+      'Uma nova versão do aplicativo foi baixada. Reinicie agora para concluir a instalação.';
+
+  @override
+  String get restartNowBtnLabel => 'Reiniciar agora';
 }

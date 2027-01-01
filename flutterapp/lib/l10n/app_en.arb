@@ -276,5 +276,8 @@
   "deleteReasonTechnicalIssues": "Technical issues / bugs",
   "deleteReasonPrivacyConcerns": "Privacy or security concerns",
   "deleteReasonTooDifficult": "Too difficult to use",
-  "deleteReasonOther": "Other"
+  "deleteReasonOther": "Other",
+  "updateDownloadedTitle": "Update Ready",
+  "updateDownloadedDescription": "A new version of the app has been downloaded. Restart now to complete the installation.",
+  "restartNowBtnLabel": "Restart Now"
 }

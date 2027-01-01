@@ -15,13 +15,11 @@ import 'package:testapk/presentations/release_list/screens/release_list_screen.d
 import 'package:testapk/utils/extensions.dart';
 import 'package:testapk/widgets/orb.dart';
 import 'package:testapk/notification_manager.dart';
+import 'package:testapk/services/play_update_service.dart';
 import 'package:testapk/widgets/custom_snack_bar.dart';
 
 class AppListScreen extends StatefulWidget {
-  final bool isUpdateOptional;
-  final String latestVersionDownloadLink;
-
-  const AppListScreen({super.key, this.isUpdateOptional = false, this.latestVersionDownloadLink = ''});
+  const AppListScreen({super.key});
 
   @override
   State<AppListScreen> createState() => _AppListScreenState();
@@ -41,19 +39,11 @@ class _AppListScreenState extends State<AppListScreen> {
     _fetchData();
     NotificationManager().addListener(_onNotificationReceived);
 
-    if (widget.isUpdateOptional) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        _showUpdateDialog();
-      });
-    }
-  }
-
-  void _showUpdateDialog() {
-    // showDialog(
-    //   context: context,
-    //   barrierDismissible: false,
-    //   builder: (context) => AppUpdateDialog(downloadLink: widget.latestVersionDownloadLink),
-    // );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        PlayUpdateService.instance.checkForUpdate(context);
+      }
+    });
   }
 
   @override

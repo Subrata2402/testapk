@@ -276,5 +276,8 @@
   "deleteReasonTechnicalIssues": "तकनीकी समस्याएं / बग",
   "deleteReasonPrivacyConcerns": "गोपनीयता या सुरक्षा संबंधी चिंताएं",
   "deleteReasonTooDifficult": "उपयोग करने में बहुत कठिन",
-  "deleteReasonOther": "अन्य"
+  "deleteReasonOther": "अन्य",
+  "updateDownloadedTitle": "अपडेट तैयार है",
+  "updateDownloadedDescription": "ऐप का एक नया संस्करण डाउनलोड हो गया है। इंस्टॉलेशन पूरा करने के लिए अभी रीस्टार्ट करें।",
+  "restartNowBtnLabel": "अभी रीस्टार्ट करें"
 }

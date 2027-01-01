@@ -840,4 +840,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get deleteReasonOther => 'その他';
+
+  @override
+  String get updateDownloadedTitle => 'アップデートの準備完了';
+
+  @override
+  String get updateDownloadedDescription =>
+      'アプリの新しいバージョンがダウンロードされました。インストールを完了するには今すぐ再起動してください。';
+
+  @override
+  String get restartNowBtnLabel => '今すぐ再起動';
 }

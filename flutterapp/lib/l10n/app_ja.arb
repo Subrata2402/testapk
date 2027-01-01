@@ -276,5 +276,8 @@
   "deleteReasonTechnicalIssues": "技術的な問題 / バグ",
   "deleteReasonPrivacyConcerns": "プライバシーまたはセキュリティの懸念",
   "deleteReasonTooDifficult": "使いにくすぎる",
-  "deleteReasonOther": "その他"
+  "deleteReasonOther": "その他",
+  "updateDownloadedTitle": "アップデートの準備完了",
+  "updateDownloadedDescription": "アプリの新しいバージョンがダウンロードされました。インストールを完了するには今すぐ再起動してください。",
+  "restartNowBtnLabel": "今すぐ再起動"
 }

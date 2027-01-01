@@ -18,13 +18,11 @@ import 'package:testapk/presentations/login/widgets/login_chip.dart';
 import 'package:testapk/presentations/login/widgets/login_sign_in_button.dart';
 import 'package:testapk/presentations/login/widgets/login_separator.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:testapk/services/play_update_service.dart';
 import 'package:testapk/widgets/text_viewer.dart';
 
 class LoginScreen extends StatefulWidget {
-  final bool isUpdateOptional;
-  final String latestVersionDownloadLink;
-
-  const LoginScreen({super.key, this.isUpdateOptional = false, this.latestVersionDownloadLink = ''});
+  const LoginScreen({super.key});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -69,19 +67,11 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
         );
       };
 
-    if (widget.isUpdateOptional) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        _showUpdateDialog();
-      });
-    }
-  }
-
-  void _showUpdateDialog() {
-    // showDialog(
-    //   context: context,
-    //   barrierDismissible: false,
-    //   builder: (context) => AppUpdateDialog(downloadLink: widget.latestVersionDownloadLink),
-    // );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        PlayUpdateService.instance.checkForUpdate(context);
+      }
+    });
   }
 
   @override

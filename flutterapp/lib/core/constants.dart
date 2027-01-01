@@ -239,6 +239,11 @@ String get kUpdateAvailableTitle => _l10n?.updateAvailableTitle ?? 'Update Avail
 String get kUpdateAvailableDescription =>
     _l10n?.updateAvailableDescription ?? 'A new version of the app is available. Would you like to update now?';
 String get kLaterBtnLabel => _l10n?.laterBtnLabel ?? 'Later';
+String get kUpdateDownloadedTitle => _l10n?.updateDownloadedTitle ?? 'Update Ready';
+String get kUpdateDownloadedDescription =>
+    _l10n?.updateDownloadedDescription ??
+    'A new version of the app has been downloaded. Restart now to complete the installation.';
+String get kRestartNowBtnLabel => _l10n?.restartNowBtnLabel ?? 'Restart Now';
 
 /// Legal & Profile Labels
 String get kLabelSendFeedback => _l10n?.labelSendFeedback ?? 'Send Feedback';

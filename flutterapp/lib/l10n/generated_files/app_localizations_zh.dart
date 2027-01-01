@@ -826,4 +826,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get deleteReasonOther => '其他';
+
+  @override
+  String get updateDownloadedTitle => '更新已就绪';
+
+  @override
+  String get updateDownloadedDescription => '应用的新版本已下载完成。立即重启以完成安装。';
+
+  @override
+  String get restartNowBtnLabel => '立即重启';
 }

@@ -881,4 +881,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deleteReasonOther => 'Sonstiges';
+
+  @override
+  String get updateDownloadedTitle => 'Update bereit';
+
+  @override
+  String get updateDownloadedDescription =>
+      'Eine neue Version der App wurde heruntergeladen. Starten Sie die App jetzt neu, um die Installation abzuschließen.';
+
+  @override
+  String get restartNowBtnLabel => 'Jetzt neu starten';
 }

@@ -8,14 +8,18 @@ class ActionConfirmationDialog extends StatelessWidget {
   final String title;
   final String message;
   final String confirmLabel;
+  final String? cancelLabel;
   final IconData icon;
+  final Color accentColor;
 
   const ActionConfirmationDialog({
     super.key,
     required this.title,
     required this.message,
     required this.confirmLabel,
+    this.cancelLabel,
     required this.icon,
+    this.accentColor = Colors.redAccent,
   });
 
   @override
@@ -40,8 +44,8 @@ class ActionConfirmationDialog extends StatelessWidget {
                 // Icon
                 Container(
                   padding: EdgeInsets.all(context.scale(12)),
-                  decoration: BoxDecoration(color: Colors.red.withValues(alpha: 0.15), shape: BoxShape.circle),
-                  child: Icon(icon, color: Colors.redAccent, size: context.scale(28)),
+                  decoration: BoxDecoration(color: accentColor.withValues(alpha: 0.15), shape: BoxShape.circle),
+                  child: Icon(icon, color: accentColor, size: context.scale(28)),
                 ),
                 SizedBox(height: context.scale(16)),
                 // Title
@@ -70,7 +74,7 @@ class ActionConfirmationDialog extends StatelessWidget {
                           ),
                         ),
                         child: TextViewer(
-                          kCancel,
+                          cancelLabel ?? kCancel,
                           color: Colors.white70,
                           fontWeight: FontWeight.w600,
                           fontSize: context.scale(14),
@@ -82,7 +86,7 @@ class ActionConfirmationDialog extends StatelessWidget {
                       child: ElevatedButton(
                         onPressed: () => Navigator.of(context).pop(true),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.redAccent,
+                          backgroundColor: accentColor,
                           foregroundColor: Colors.white,
                           elevation: 0,
                           padding: EdgeInsets.symmetric(vertical: context.scale(12)),

@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
 import 'package:testapk/core/app_colors.dart';
 import 'package:testapk/core/api_service.dart';
 import 'package:testapk/core/auth_service.dart';
@@ -7,7 +6,6 @@ import 'package:testapk/core/constants.dart';
 import 'package:testapk/presentations/app_list/screens/app_list_screen.dart';
 import 'package:testapk/presentations/login/screens/login_screen.dart';
 import 'package:testapk/presentations/maintenance/screens/maintenance_screen.dart';
-import 'package:testapk/presentations/update/screens/app_update_screen.dart';
 import 'package:testapk/utils/extensions.dart';
 import 'package:testapk/widgets/orb.dart';
 import 'package:testapk/presentations/splash/widgets/splash_logo.dart';
@@ -44,80 +42,19 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     if (!mounted) return;
 
     bool isMaintenanceActive = false;
-    bool isUpdateMandatory = false;
-    bool isUpdateOptional = false;
-    String latestVersionDownloadLink = '';
 
     try {
       final response = await settingsFuture;
       if (response.statusCode == 200 && response.data != null) {
         final settings = response.data['data']?['settings'];
         isMaintenanceActive = settings?['maintenance_mode'] ?? false;
-
-        final List<dynamic> allowedVersions = settings?['flutter_app_versions'] ?? [];
-        latestVersionDownloadLink = settings?['latest_version_download_link'] ?? '';
-
-        // Get current app version info using MethodChannel
-        const platform = MethodChannel(kMethodChannelName);
-        final Map<dynamic, dynamic>? currentInfo = await platform.invokeMethod('getInstalledVersionInfo', {
-          'packageName': 'app.testapk.com',
-        });
-
-        if (currentInfo != null) {
-          final currentVersion = currentInfo['versionName'] as String? ?? '';
-          final currentBuild = currentInfo['versionCode'] as int? ?? -1;
-
-          debugPrint('Splash: Current Version: $currentVersion, Build: $currentBuild');
-          debugPrint('Splash: Allowed Versions: $allowedVersions');
-
-          if (currentBuild != -1 && currentVersion.isNotEmpty) {
-            // Check if current version is in the allowed list
-            bool isAllowed = true;
-            for (final v in allowedVersions) {
-              if (v is Map) {
-                final vName = v['version'] as String? ?? '';
-                final vBuild = v['buildNumber'] as int? ?? -1;
-                if (vName == currentVersion && vBuild == currentBuild) {
-                  isAllowed = true;
-                  break;
-                }
-              }
-            }
-
-            // Find the latest version from the allowed list (highest build number)
-            int latestBuild = -1;
-            for (final v in allowedVersions) {
-              if (v is Map) {
-                final vBuild = v['buildNumber'] as int? ?? -1;
-                if (vBuild > latestBuild) {
-                  latestBuild = vBuild;
-                }
-              }
-            }
-
-            if (!isAllowed) {
-              // If current version is not listed in versions, then the update is mandatory
-              isUpdateMandatory = true;
-            } else if (currentBuild < latestBuild) {
-              // If current version is listed but is a downgrade (lower build number than latest), update is optional
-              isUpdateOptional = true;
-            }
-          }
-        }
       }
     } catch (e) {
-      debugPrint('Failed to fetch public settings or check version: $e');
+      debugPrint('Failed to fetch public settings: $e');
     }
 
     final user = await loginFuture;
     if (!mounted) return;
-
-    if (isUpdateMandatory) {
-      Navigator.of(
-        context,
-      ).pushReplacement(MaterialPageRoute(builder: (_) => AppUpdateScreen(downloadLink: latestVersionDownloadLink)));
-      return;
-    }
 
     if (isMaintenanceActive && user?.role != 'admin') {
       Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => const MaintenanceScreen()));
@@ -126,9 +63,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
-        builder: (_) => user != null
-            ? AppListScreen(isUpdateOptional: isUpdateOptional, latestVersionDownloadLink: latestVersionDownloadLink)
-            : LoginScreen(isUpdateOptional: isUpdateOptional, latestVersionDownloadLink: latestVersionDownloadLink),
+        builder: (_) => user != null ? const AppListScreen() : const LoginScreen(),
       ),
     );
   }

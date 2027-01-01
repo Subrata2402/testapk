@@ -276,5 +276,8 @@
   "deleteReasonTechnicalIssues": "技术问题 / 错误",
   "deleteReasonPrivacyConcerns": "隐私或安全问题",
   "deleteReasonTooDifficult": "太难使用",
-  "deleteReasonOther": "其他"
+  "deleteReasonOther": "其他",
+  "updateDownloadedTitle": "更新已就绪",
+  "updateDownloadedDescription": "应用的新版本已下载完成。立即重启以完成安装。",
+  "restartNowBtnLabel": "立即重启"
 }

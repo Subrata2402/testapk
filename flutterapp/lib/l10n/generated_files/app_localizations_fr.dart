@@ -885,4 +885,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deleteReasonOther => 'Autre';
+
+  @override
+  String get updateDownloadedTitle => 'Mise à jour prête';
+
+  @override
+  String get updateDownloadedDescription =>
+      'Une nouvelle version de l\'application a été téléchargée. Redémarrez maintenant pour terminer l\'installation.';
+
+  @override
+  String get restartNowBtnLabel => 'Redémarrer';
 }

@@ -864,4 +864,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteReasonOther => 'أخرى';
+
+  @override
+  String get updateDownloadedTitle => 'التحديث جاهز';
+
+  @override
+  String get updateDownloadedDescription =>
+      'تم تنزيل إصدار جديد من التطبيق. أعد التشغيل الآن لإكمال التثبيت.';
+
+  @override
+  String get restartNowBtnLabel => 'إعادة التشغيل الآن';
 }
