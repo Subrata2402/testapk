@@ -123,7 +123,8 @@ class _TestApkAppState extends State<TestApkApp> {
           error: AppColors.error,
         ),
         scaffoldBackgroundColor: AppColors.background,
-        textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme),
+        fontFamily: GoogleFonts.inter().fontFamily,
+        fontFamilyFallback: GoogleFonts.inter().fontFamilyFallback,
         appBarTheme: const AppBarTheme(
           backgroundColor: Colors.transparent,
           elevation: 0,
