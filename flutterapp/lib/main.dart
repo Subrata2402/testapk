@@ -2,9 +2,9 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart' hide GlobalMaterialLocalizations, GlobalCupertinoLocalizations;
 import 'package:testapk/configs.dart';
 import 'package:testapk/core/api_client.dart';
 import 'package:testapk/core/app_colors.dart';
@@ -17,6 +17,7 @@ import 'package:testapk/notification_manager.dart';
 import 'package:testapk/presentations/login/screens/login_screen.dart';
 import 'package:testapk/presentations/splash/screens/splash_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
