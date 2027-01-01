@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'dart:ui';
 import 'package:material_ui/material_ui.dart';
-import 'package:testapk/core/api_client.dart';
+import 'package:testapk/core/api_service.dart';
 import 'package:testapk/core/app_colors.dart';
 import 'package:testapk/core/constants.dart';
 import 'package:testapk/presentations/menu/feedback/widgets/feedback_category_selector.dart';
@@ -49,13 +49,13 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         'platform': Platform.isAndroid ? 'Android' : (Platform.isIOS ? 'iOS' : 'Web'),
       };
 
-      final response = await ApiClient.instance.post('/feedback', {
-        'category': _category,
-        'rating': _rating,
-        'title': _titleController.text.trim(),
-        'description': _descriptionController.text.trim(),
-        'deviceInfo': deviceInfo,
-      });
+      final response = await ApiService.instance.submitFeedback(
+        category: _category,
+        rating: _rating,
+        title: _titleController.text.trim(),
+        description: _descriptionController.text.trim(),
+        deviceInfo: deviceInfo,
+      );
 
       if (response.statusCode == 201) {
         if (mounted) {

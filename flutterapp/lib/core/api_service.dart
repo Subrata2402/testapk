@@ -81,4 +81,20 @@ class ApiService {
   Future<Response> getPublicSettings() {
     return _client.get(ApiEndpoints.publicSettings);
   }
+
+  Future<Response> submitFeedback({
+    required String category,
+    required int rating,
+    required String title,
+    required String description,
+    required Map<String, dynamic> deviceInfo,
+  }) {
+    return _client.post(ApiEndpoints.feedback, {
+      'category': category,
+      'rating': rating,
+      'title': title,
+      'description': description,
+      'deviceInfo': deviceInfo,
+    });
+  }
 }
